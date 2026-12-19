@@ -26,6 +26,11 @@ LOG_LEVEL='INFO'
 
 IMAGES_STORE='./images'
 
+# RETRY_TIMES = 5
+# RETRY_DELAY = 3
+# RETRY_HTTP_CODES = [500, 502, 503, 504, 408, 202]
+# RETRY_BACKOFF = 2
+
 # Configure maximum concurrent requests performed by Scrapy (default: 16)
 #CONCURRENT_REQUESTS = 32
 
@@ -57,9 +62,11 @@ IMAGES_STORE='./images'
 
 # Enable or disable downloader middlewares
 # See https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
-#DOWNLOADER_MIDDLEWARES = {
-#    "homespider.middlewares.HomespiderDownloaderMiddleware": 543,
-#}
+# DOWNLOADER_MIDDLEWARES = {
+#    # "homespider.middlewares.Retry202Middleware": 550,
+#    # 'scrapy.downloadermiddlewares.retry.RetryMiddleware': None
+#    # "homespider.middlewares.HomespiderDownloaderMiddleware": 543,
+# }
 
 # Enable or disable extensions
 # See https://docs.scrapy.org/en/latest/topics/extensions.html
@@ -71,7 +78,7 @@ IMAGES_STORE='./images'
 # See https://docs.scrapy.org/en/latest/topics/item-pipeline.html
 ITEM_PIPELINES = {
    "homespider.pipelines.HomespiderPipeline": 300,
-   "homespider.pipelines.HomeImagesPipeline": 400
+   # "homespider.pipelines.HomeImagesPipeline": 400
 }
 
 # Enable and configure the AutoThrottle extension (disabled by default)
@@ -124,6 +131,6 @@ FEED_EXPORT_ENCODING = "utf-8"
 # Set setting to connect api-db docker mysql database
 DB_HOST = "localhost"
 DB_USER = "root"
-DB_PASSWORD = "123456"
+DB_PASSWORD = "Xl1!Qb2@Hy3#Yy4$"
 DB_DATABASE = "homue_api"
 DB_PORT = 3366

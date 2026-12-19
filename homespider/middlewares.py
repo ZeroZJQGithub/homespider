@@ -8,6 +8,11 @@ from scrapy import signals
 # useful for handling different item types with a single interface
 from itemadapter import is_item, ItemAdapter
 
+import time
+from scrapy.downloadermiddlewares.retry import RetryMiddleware
+from scrapy.utils.response import response_status_message
+from twisted.internet import reactor, defer
+import random
 
 class HomespiderSpiderMiddleware:
     # Not all methods need to be defined. If a method is not defined,
@@ -101,3 +106,30 @@ class HomespiderDownloaderMiddleware:
 
     def spider_opened(self, spider):
         spider.logger.info("Spider opened: %s" % spider.name)
+
+class Retry202Middleware(RetryMiddleware):
+    def process_response(self, request, response, spider):
+        if response.status == 202:
+            reason = response_status_message(response.status)
+            return self._retry(request, reason, spider) or response
+            # if retries >= self.MAX_RETRIES:
+            #     spider.logger.warning(f'Gave up on {response.url} after {self.MAX_RETRIES} 202s')
+            #     return response
+            # delay = self.DEFAULT_DELAY * (2 ** retries) + random.uniform(0, 2)
+            # spider.logger.info(
+            #     f"202 for {response.url}, retry {retries+1}/{self.MAX_RETRIES} in {delay:.1f}s..."
+            # )
+            # yield self._deferred_sleep(self, delay)
+            # reason = response_status_message(response.status)
+            # new_request = self._retry(request, reason, spider)
+            # if new_request:
+            #     return new_request
+            # return response
+        # return response
+        return super().process_response(request, response, spider)
+    
+    
+    def _deferred_sleep(self, delay):
+        d = defer.Deferred()
+        reactor.callLater(delay, d.callback, True)
+        return d
